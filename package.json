@@ -1,0 +1,39 @@
+{
+  "name": "gelato-master-nagilu",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "cd renderer && npm start",
+    "electron-dev": "concurrently \"cd renderer && npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "cd renderer && npm run build",
+    "pack": "npm run build && electron-builder",
+    "dist": "electron-builder --windows nsis"
+  },
+  "build": {
+    "appId": "com.nagilu.gelatomaster",
+    "productName": "Gelato Master - Nagilu Hosteler\u00eda SL",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "renderer/build/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0",
+    "concurrently": "^8.0.0",
+    "wait-on": "^7.0.0"
+  }
+}
